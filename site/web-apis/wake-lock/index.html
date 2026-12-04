@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keep Screen On</title>
+  <meta name="description" content="Stop your screen from turning off while this page is open.">
+  <link id="favicon" rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="wake-lock.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-state="off">
+  <main>
+    <nav class="crumbs"><a href="../">Web API demos</a></nav>
+    <h1>Keep Screen On</h1>
+    <p class="lede">Stop your screen from turning off while this page is open.</p>
+
+    <section class="card control" aria-label="Control">
+      <button id="toggle" class="big" type="button" aria-pressed="false">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="toggle-label">Keep screen on</span>
+      </button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p class="timers"><span id="held"></span> <span id="left"></span></p>
+
+      <fieldset class="chips">
+        <legend>Turn off after</legend>
+        <label><input type="radio" name="minutes" value="0" checked> Never</label>
+        <label><input type="radio" name="minutes" value="5"> 5 min</label>
+        <label><input type="radio" name="minutes" value="15"> 15 min</label>
+        <label><input type="radio" name="minutes" value="30"> 30 min</label>
+        <label><input type="radio" name="minutes" value="60"> 1 hr</label>
+      </fieldset>
+
+      <label class="switch">
+        <span>Sound</span>
+        <input type="checkbox" id="sound" role="switch" checked>
+      </label>
+    </section>
+
+    <details class="card more">
+      <summary>More info</summary>
+
+      <h2>Check the tab</h2>
+      <p>You can switch to other tabs. The tab icon shows if the screen stays on.</p>
+      <div class="browser" aria-hidden="true">
+        <div class="tab active"><img data-icon="on" alt=""><span>🟢 Awake · Keep Screen On</span></div>
+        <div class="tab"><span class="blank-icon"></span><span>Other page</span></div>
+      </div>
+      <ul class="legend">
+        <li><img data-icon="on" alt=""> On. The screen stays on.</li>
+        <li><img data-icon="paused" alt=""> Paused. You are on another tab. It turns on again when you come back.</li>
+        <li><img data-icon="off" alt=""> Off. The screen can turn off.</li>
+      </ul>
+
+      <h2>Will it work here?</h2>
+      <ul id="checks" class="checks"><li>Checking…</li></ul>
+
+      <div class="row">
+        <h2>Event log</h2>
+        <span class="tools">
+          <button id="copy" type="button">Copy report</button>
+          <button id="clear" type="button">Clear</button>
+        </span>
+      </div>
+      <ol id="log" class="log"></ol>
+
+      <h2>For developers</h2>
+      <ul class="links">
+        <li><a href="about.html">How this page works</a> (code, diagrams, and APIs)</li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API">Screen Wake Lock API on MDN</a></li>
+      </ul>
+    </details>
+  </main>
+</body>
+</html>

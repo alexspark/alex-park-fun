@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Files of the Keep Screen On page and how they connect</title>
+  <style>
+    .box { fill: #f5f5f7; stroke: #8a8a8a; stroke-width: 1.5; }
+    .api { fill: none; stroke: #8a8a8a; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .main { font-size: 14px; font-weight: 600; fill: #1a1a1a; }
+    .sub { font-size: 11px; fill: #6b6b6b; }
+    .line { stroke: #8a8a8a; stroke-width: 1.5; fill: none; }
+    .head { fill: #8a8a8a; }
+    @media (prefers-color-scheme: dark) {
+      .box { fill: #1e1e20; stroke: #9a9a9a; }
+      .api, .line { stroke: #9a9a9a; }
+      .head { fill: #9a9a9a; }
+      .main { fill: #eaeaea; }
+      .sub { fill: #9a9a9a; }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Row 1: the page -->
+  <rect class="box" x="280" y="10" width="160" height="46" rx="8"/>
+  <text class="main" x="360" y="31" text-anchor="middle">index.html</text>
+  <text class="sub" x="360" y="47" text-anchor="middle">button, settings, More info</text>
+
+  <!-- Row 2: app.js -->
+  <line class="line" x1="360" y1="56" x2="360" y2="88" marker-end="url(#a)"/>
+  <rect class="box" x="280" y="90" width="160" height="46" rx="8"/>
+  <text class="main" x="360" y="111" text-anchor="middle">app.js</text>
+  <text class="sub" x="360" y="127" text-anchor="middle">connects UI, timer, settings</text>
+
+  <!-- Lines from app.js to each module -->
+  <path class="line" d="M360,136 L70,188" marker-end="url(#a)"/>
+  <path class="line" d="M360,136 L186,188" marker-end="url(#a)"/>
+  <path class="line" d="M360,136 L302,188" marker-end="url(#a)"/>
+  <path class="line" d="M360,136 L418,188" marker-end="url(#a)"/>
+  <path class="line" d="M360,136 L534,188" marker-end="url(#a)"/>
+  <path class="line" d="M360,136 L650,188" marker-end="url(#a)"/>
+
+  <!-- Row 3: modules -->
+  <rect class="box" x="20" y="190" width="100" height="50" rx="8"/>
+  <text class="main" x="70" y="212" text-anchor="middle">lock.js</text>
+  <text class="sub" x="70" y="229" text-anchor="middle">lock states</text>
+
+  <rect class="box" x="136" y="190" width="100" height="50" rx="8"/>
+  <text class="main" x="186" y="212" text-anchor="middle">sound.js</text>
+  <text class="sub" x="186" y="229" text-anchor="middle">on/off tones</text>
+
+  <rect class="box" x="252" y="190" width="100" height="50" rx="8"/>
+  <text class="main" x="302" y="212" text-anchor="middle">favicon.js</text>
+  <text class="sub" x="302" y="229" text-anchor="middle">tab icon, title</text>
+
+  <rect class="box" x="368" y="190" width="100" height="50" rx="8"/>
+  <text class="main" x="418" y="212" text-anchor="middle">checks.js</text>
+  <text class="sub" x="418" y="229" text-anchor="middle">will it work?</text>
+
+  <rect class="box" x="484" y="190" width="100" height="50" rx="8"/>
+  <text class="main" x="534" y="212" text-anchor="middle">log.js</text>
+  <text class="sub" x="534" y="229" text-anchor="middle">event log</text>
+
+  <rect class="box" x="600" y="190" width="100" height="50" rx="8"/>
+  <text class="main" x="650" y="212" text-anchor="middle">time.js</text>
+  <text class="sub" x="650" y="229" text-anchor="middle">m:ss format</text>
+
+  <!-- Row 4: browser APIs (dashed) -->
+  <line class="line" x1="70" y1="240" x2="70" y2="278" marker-end="url(#a)"/>
+  <rect class="api" x="5" y="280" width="130" height="44" rx="8"/>
+  <text class="sub" x="70" y="298" text-anchor="middle">navigator.wakeLock</text>
+  <text class="sub" x="70" y="314" text-anchor="middle">visibilitychange</text>
+
+  <line class="line" x1="186" y1="240" x2="186" y2="278" marker-end="url(#a)"/>
+  <rect class="api" x="141" y="280" width="90" height="44" rx="8"/>
+  <text class="sub" x="186" y="306" text-anchor="middle">Web Audio</text>
+
+  <line class="line" x1="418" y1="240" x2="418" y2="278" marker-end="url(#a)"/>
+  <rect class="api" x="353" y="280" width="130" height="44" rx="8"/>
+  <text class="sub" x="418" y="298" text-anchor="middle">permissions.query</text>
+  <text class="sub" x="418" y="314" text-anchor="middle">getBattery</text>
+
+  <rect class="api" x="560" y="290" width="22" height="16" rx="4"/>
+  <text class="sub" x="590" y="302">= browser API</text>
+</svg>
