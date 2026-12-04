@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About: Keep Screen On</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../lib/about.css">
+</head>
+<body>
+  <main>
+    <nav class="about-tools">
+      <a href="./">← Back to Keep Screen On</a>
+      <a href="about.md">View the Markdown file</a>
+    </nav>
+    <article id="doc" class="about"><p>Loading…</p></article>
+  </main>
+  <script type="module">
+    // Shows about.md as HTML. The renderer is in site/lib/md.js.
+    import { renderMarkdown } from "../../lib/md.js";
+    const doc = document.getElementById("doc");
+    try {
+      const res = await fetch("about.md", { cache: "no-cache" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      doc.innerHTML = renderMarkdown(await res.text());
+    } catch (err) {
+      doc.textContent = `Could not load about.md (${err.message}).`;
+    }
+  </script>
+</body>
+</html>

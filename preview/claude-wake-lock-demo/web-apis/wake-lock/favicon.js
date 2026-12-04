@@ -13,8 +13,12 @@ function svg(state) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="${c}"/>${inner}</svg>`;
 }
 
+// The icon as a data: URL. The page also uses it in the "Check the tab" picture.
+export function iconUrl(state) {
+  return "data:image/svg+xml," + encodeURIComponent(svg(state));
+}
+
 export function showState(state, base, extra = "") {
-  const link = document.getElementById("favicon");
-  link.href = "data:image/svg+xml," + encodeURIComponent(svg(state));
+  document.getElementById("favicon").href = iconUrl(state);
   document.title = `${EMOJI[state]} ${extra ? extra + " · " : ""}${base}`;
 }
