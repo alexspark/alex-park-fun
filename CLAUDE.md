@@ -12,19 +12,48 @@ A static website. Plain HTML, CSS, and JavaScript. GitHub Pages serves it.
 
 ## Rules
 
-1. **No dependencies.** Do not add npm, package.json, build tools, frameworks, CDN scripts, or third-party GitHub Actions. If a task seems to need one, write the small part yourself, or ask the owner first.
+1. **No dependencies.** Do not add npm, package.json, build tools, frameworks, CDN scripts, or third-party GitHub Actions. If a task seems to need one, write the small part yourself. If that is not possible, ask the owner first.
 2. **No server.** All code runs in the browser.
 3. **Relative paths only.** The site runs at `/alex-park-fun/` and at `/alex-park-fun/preview/<branch>/`. Write `href="page.html"` or `./img/a.png`. Do not write `href="/page.html"`.
 4. **Put published files in `site/`.** Only `site/` goes to the web. Do not make a `site/preview/` folder.
 5. **Use JS modules.** Use `<script type="module">` and `import ... from "./file.js"`.
-6. **Write docs in simple English.** Use the ASD-STE100 style as a guide: short sentences, one instruction in each sentence, active voice, common words.
+6. **Write in simple English.** Follow the writing style below.
 7. **Keep it working on a phone.** Make each page work at 360px width.
+
+## Writing style
+
+Use ASD-STE100 (Simplified Technical English) as the default style. Follow it approximately 80% of the time.
+
+This applies to all text that you write:
+- Replies to the owner.
+- Docs, including this file and `docs/status.md`.
+- Text on the web pages.
+- Code comments.
+- Commit messages and pull request descriptions.
+
+The STE rules to follow:
+- Keep sentences short: 20 words or fewer for instructions, 25 words or fewer for descriptions.
+- Write one instruction in each sentence.
+- Use the active voice.
+- Use the simple present tense or the simple past tense.
+- Use common words. Use one word for one meaning, and use the same word each time.
+- Do not use idioms or slang.
+- Use lists for steps and for groups of items.
+- Put a warning before the step that it applies to.
+
+When to break a rule (approximately 20% of the time):
+- Use the correct technical term, even if it is not a common word. Examples: `WakeLockSentinel`, "Permissions Policy", "favicon". Explain the term the first time if the reader may not know it.
+- Write code, API names, file names, and error messages exactly. Do not simplify them.
+- Use a longer sentence or a less common word if the simple version is less clear or less correct.
+- Use short fragments in lists and labels. Example: "Branch: `main`."
+
+Keep replies to the owner short. The owner often reads on a phone and sometimes on a slow network.
 
 ## How the owner works
 
 The owner often works from a phone with Claude Code remote sessions. The owner is not near the laptop.
 
-- Do not wait for approval on small decisions. Make a sensible decision and write it in `docs/status.md`.
+- Do not wait for approval on small decisions. Make a sensible decision. Write it in `docs/status.md`.
 - Ask only when a decision is hard to change or the owner must do something (for example, change a GitHub setting).
 - Work on a branch. Push the branch. A push publishes a preview in approximately 1 minute.
 - At the end of a session, give the preview URL: `https://alexspark.github.io/alex-park-fun/preview/<branch>/`. In the branch name, each character that is not `A-Z a-z 0-9 . _ -` changes to `-`. Example: `claude/new-idea` becomes `claude-new-idea`.

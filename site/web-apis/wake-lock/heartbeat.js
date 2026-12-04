@@ -1,9 +1,10 @@
 // Finds gaps in a 1-second timer.
-// When the screen turns off or the page freezes, timers stop. When they start again,
-// the time since the last tick is much more than 1 second. That is a gap.
+// Timers stop when the screen turns off or the page freezes.
+// When the timers start again, the time since the last tick is much more than 1 second.
+// That is a gap.
 //
-// We use Date.now() (the wall clock), not performance.now(). On some systems
-// performance.now() does not move while the device sleeps.
+// This file uses Date.now() (the wall clock), not performance.now().
+// On some systems, performance.now() does not move while the device sleeps.
 //
 // MDN: https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval
 //      https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout#timeouts_in_inactive_tabs

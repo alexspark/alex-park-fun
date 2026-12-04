@@ -8,13 +8,18 @@ Update this file at the end of each session. Put the newest entry at the top.
 - GitHub Pages serves the `gh-pages` branch. A bash-and-git workflow writes to it. No third-party Actions.
 - The repo allows only GitHub-owned Actions (repo setting).
 - Each branch gets a preview at `/preview/<branch>/`.
-
-- Web API demos live in `site/web-apis/<api>/`. The list page is `site/web-apis/index.html`. Shared styles are in `site/web-apis/demo.css`.
-- Wake Lock demo: no video fallback. Release reasons are guesses, and the page says so.
-- Replies and docs use short, simple STE-style English.
-- Each demo ends with a "Used on this page" list. Each item has an MDN link and one line on how the page uses it. Code comments also link to MDN. Reason: the owner reviews the code and wants to learn the APIs.
+- Web API demos are in `site/web-apis/<api>/`. The list page is `site/web-apis/index.html`. Shared styles are in `site/web-apis/demo.css`.
+- Wake Lock demo: no video fallback. Release reasons are guesses. The page tells the user this.
+- All text follows ASD-STE100 approximately 80% of the time. See "Writing style" in `CLAUDE.md`.
+- Each demo ends with a "Used on this page" list. Each item has an MDN link and one line about how the page uses it. Code comments also link to MDN. Reason: the owner reviews the code and wants to learn the APIs.
 
 ## Log
+
+### 2026-12-04: Writing style
+
+- Added a "Writing style" section to `CLAUDE.md`: STE approximately 80% of the time, and when to break the rules.
+- Changed some text in docs and code comments to follow it.
+- PR #1 is open: https://github.com/alexspark/alex-park-fun/pull/1. Nothing is on `main` yet.
 
 ### 2026-11-19: Wake Lock demo, step 1
 

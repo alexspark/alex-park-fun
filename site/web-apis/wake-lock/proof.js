@@ -141,8 +141,8 @@ export function createProofTest({ lock, log, els, sound }) {
   els.test.addEventListener("click", () => start("lock"));
   els.cancel.addEventListener("click", cancel);
 
-  // This timer also checks for its own gaps. After a long gap it can fire before
-  // the heartbeat, so it must not wait for the heartbeat to report.
+  // This timer also checks for its own gaps.
+  // After a long gap, this timer can run before the heartbeat. Thus it cannot wait for the heartbeat.
   let lastTick = Date.now();
   setInterval(() => {
     const now = Date.now();
