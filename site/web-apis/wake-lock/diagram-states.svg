@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Lock states: off, on, paused, error, and what moves between them</title>
+  <style>
+    .node { fill: #f5f5f7; stroke-width: 2.5; }
+    .off { stroke: #8a8a8a; } .on { stroke: #1f9d55; } .paused { stroke: #e0a800; } .error { stroke: #d64545; }
+    .name { font-size: 15px; font-weight: 600; fill: #1a1a1a; }
+    .label { font-size: 12px; fill: #4a4a4a; }
+    .note { font-size: 12px; fill: #6b6b6b; font-style: italic; }
+    .line { stroke: #8a8a8a; stroke-width: 1.5; fill: none; }
+    .head { fill: #8a8a8a; }
+    @media (prefers-color-scheme: dark) {
+      .node { fill: #1e1e20; }
+      .name { fill: #eaeaea; }
+      .label { fill: #c8c8c8; }
+      .note { fill: #9a9a9a; }
+      .line { stroke: #9a9a9a; }
+      .head { fill: #9a9a9a; }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Nodes -->
+  <rect class="node off" x="40" y="110" width="120" height="44" rx="22"/>
+  <text class="name" x="100" y="137" text-anchor="middle">Off</text>
+
+  <rect class="node on" x="300" y="110" width="120" height="44" rx="22"/>
+  <text class="name" x="360" y="137" text-anchor="middle">On</text>
+
+  <rect class="node paused" x="560" y="110" width="120" height="44" rx="22"/>
+  <text class="name" x="620" y="137" text-anchor="middle">Paused</text>
+
+  <rect class="node error" x="40" y="246" width="120" height="44" rx="22"/>
+  <text class="name" x="100" y="273" text-anchor="middle">Error</text>
+
+  <!-- Off <-> On -->
+  <path class="line" d="M150,114 C200,60 260,60 310,114" marker-end="url(#a)"/>
+  <text class="label" x="230" y="62" text-anchor="middle">press button</text>
+  <path class="line" d="M310,150 C260,204 200,204 150,150" marker-end="url(#a)"/>
+  <text class="label" x="230" y="200" text-anchor="middle">press Stop,</text>
+  <text class="label" x="230" y="215" text-anchor="middle">timer ends, or</text>
+  <text class="label" x="230" y="230" text-anchor="middle">system releases it</text>
+
+  <!-- On <-> Paused -->
+  <path class="line" d="M410,114 C460,60 520,60 570,114" marker-end="url(#a)"/>
+  <text class="label" x="490" y="62" text-anchor="middle">tab hidden</text>
+  <path class="line" d="M570,150 C520,204 460,204 410,150" marker-end="url(#a)"/>
+  <text class="label" x="490" y="204" text-anchor="middle">tab visible again</text>
+
+  <!-- Off -> Error, Error -> On -->
+  <line class="line" x1="70" y1="154" x2="70" y2="244" marker-end="url(#a)"/>
+  <text class="label" x="62" y="196" text-anchor="end">request</text>
+  <text class="label" x="62" y="211" text-anchor="end">fails</text>
+  <path class="line" d="M160,268 C280,268 360,240 360,156" marker-end="url(#a)"/>
+  <text class="label" x="270" y="286" text-anchor="middle">press button again</text>
+
+  <text class="note" x="450" y="262">The browser always releases the lock</text>
+  <text class="note" x="450" y="278">when the tab is hidden. The page asks</text>
+  <text class="note" x="450" y="294">for it again when the tab is visible.</text>
+  <text class="note" x="360" y="24" text-anchor="middle">The tab icon shows the state: grey, green, yellow, red.</text>
+</svg>

@@ -1,0 +1,17 @@
+/* Styles for about.html pages, which show an about.md file. Load after ../style.css. */
+
+.about h1 { line-height: 1.2; }
+.about h2 { margin-top: 2rem; border-bottom: 1px solid var(--muted); padding-bottom: 4px; }
+.about img { max-width: 100%; height: auto; display: block; margin: 12px 0; }
+.about code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.about pre {
+  overflow-x: auto; padding: 12px; border-radius: 8px;
+  background: color-mix(in srgb, var(--fg) 7%, var(--bg));
+}
+.about pre code { overflow-wrap: normal; }
+.about blockquote { margin: 1rem 0; padding: 4px 12px; border-left: 4px solid var(--accent); color: var(--muted); }
+.about .table-wrap { overflow-x: auto; }
+.about table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.about th, .about td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid color-mix(in srgb, var(--fg) 15%, var(--bg)); }
+.about hr { border: 0; border-top: 1px solid var(--muted); margin: 2rem 0; }
+.about-tools { font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }

@@ -11,9 +11,20 @@ Update this file at the end of each session. Put the newest entry at the top.
 - Web API demos are in `site/web-apis/<api>/`. The list page is `site/web-apis/index.html`. Shared styles are in `site/web-apis/demo.css`.
 - Wake Lock demo: no video fallback. Release reasons are guesses. The page tells the user this.
 - All text follows ASD-STE100 approximately 80% of the time. See "Writing style" in `CLAUDE.md`.
-- Each demo ends with a "Used on this page" list. Each item has an MDN link and one line about how the page uses it. Code comments also link to MDN. Reason: the owner reviews the code and wants to learn the APIs.
+- Each project has an `about.md` with diagrams and a list of Web APIs with MDN links. Code comments also link to MDN. Reason: the owner reviews the code and wants to learn the APIs. See rule 9 in `CLAUDE.md`.
+- Each page has one job. Extra information is in "More info". See rule 8 in `CLAUDE.md`.
 
 ## Log
+
+### 2026-12-04: Simpler page, about.md
+
+- Renamed the Wake Lock page to "Keep Screen On". It has one job now.
+- Main area: button, "Turn off after", and an iOS-style "Sound" switch.
+- Removed: "Prove it works", the re-acquire checkbox (always on now), and the HTTPS and Permissions Policy checks (always pass on this site).
+- "More info" block: tab picture, checks, event log, and developer links.
+- New `site/web-apis/wake-lock/about.md` with 2 SVG diagrams. `about.html` shows it.
+- New shared files: `site/lib/md.js` (small Markdown renderer) and `site/lib/about.css`.
+- Not tested on a real phone yet.
 
 ### 2026-12-04: Writing style
 

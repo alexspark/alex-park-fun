@@ -19,6 +19,14 @@ A static website. Plain HTML, CSS, and JavaScript. GitHub Pages serves it.
 5. **Use JS modules.** Use `<script type="module">` and `import ... from "./file.js"`.
 6. **Write in simple English.** Follow the writing style below.
 7. **Keep it working on a phone.** Make each page work at 360px width.
+8. **Give each page one job.** Use a title that a non-technical person understands. Make the features clear through good design, not through text. Put extra information in a closed `<details>` block with the summary "More info".
+9. **Give each project an `about.md`.** Put it in the project folder, next to `index.html`. It tells how to start work on the project again:
+   - What the page does, and the current state.
+   - The files, with an SVG diagram (dark mode included). Do not use Mermaid or other libraries.
+   - The Web APIs used, with MDN links.
+   - Decisions, and ideas for later.
+
+   Add an `about.html` next to it. It shows `about.md` with `site/lib/md.js`. Link to `about.html` from "More info". Update `about.md` each time you change the project.
 
 ## Writing style
 
