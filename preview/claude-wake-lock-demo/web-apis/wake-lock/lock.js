@@ -9,7 +9,8 @@
 //   EventTarget           https://developer.mozilla.org/en-US/docs/Web/API/EventTarget
 //
 // A "sentinel" is the object that request() gives back. It is your handle to one lock.
-// The browser always releases the lock when the tab is hidden. So we request it again on visibilitychange.
+// The browser always releases the lock when the tab is hidden.
+// This class requests the lock again on the visibilitychange event.
 
 export class WakeLock extends EventTarget {
   supported = "wakeLock" in navigator;

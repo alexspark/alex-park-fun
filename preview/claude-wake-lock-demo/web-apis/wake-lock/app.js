@@ -126,8 +126,8 @@ $("proof-test").addEventListener("click", unlock);
 
 startHeartbeat((gap) => {
   proof.gap(gap);
-  // Hidden pages have slow timers, so gaps there are normal and the log already shows them.
-  // Log only gaps where the page stayed visible.
+  // Hidden pages have slow timers. Gaps there are normal, and the log already shows them.
+  // Log only the gaps where the page stayed visible.
   if (!hiddenAt && lastVisibilityChange < gap.start) log.add(`Timer stopped for ${mmss(gap.ms)}. The screen was off or the page was frozen.`, "paused");
 });
 
